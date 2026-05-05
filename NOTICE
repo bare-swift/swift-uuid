@@ -4,5 +4,13 @@ Copyright (c) 2026 The bare-swift Project Authors.
 This product is licensed under the Apache License, Version 2.0, with LLVM
 exceptions. See LICENSE for details.
 
-This product includes software derived from the Rust crate `uuid`.
-See https://crates.io/crates/uuid for the original sources and license.
+This product includes software derived from the following Rust crates:
+
+  uuid  — https://crates.io/crates/uuid  (Apache-2.0 OR MIT)
+  ulid  — https://crates.io/crates/ulid  (MIT)
+
+The UUID format is specified by RFC 9562 (https://www.rfc-editor.org/rfc/rfc9562).
+The ULID format is specified by https://github.com/ulid/spec.
+
+See those crates for the original sources and licenses. The Swift translation
+is independent; no Rust source is included.
