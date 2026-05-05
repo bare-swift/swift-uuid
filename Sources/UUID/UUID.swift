@@ -28,6 +28,12 @@ public struct UUID: Sendable, Hashable, Equatable, CustomStringConvertible {
         self.bytes = arr
     }
 
+    /// Parse the canonical 36-character "8-4-4-4-12" hex form, accepting
+    /// upper, lower, or mixed case.
+    public init(_ string: String) throws(UUIDError) {
+        self.bytes = try UUIDParser.parse(string)
+    }
+
     /// The Nil UUID (all zeros) — RFC 9562 §5.9.
     public static let nilUUID = UUID(_validBytes: Array(repeating: 0, count: 16))
 
