@@ -1,8 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // Copyright (c) 2026 The bare-swift Project Authors.
 
-/// UUID — replace this doc with a one-line description of the module.
-public enum UUID {
-    // TODO: implement the module's public API here.
-    // Remove this enum and replace with real types as the implementation grows.
-}
+// Module-level placeholder. The real public types (UUID struct, Version,
+// Variant, ULID, errors) are added in subsequent files.
