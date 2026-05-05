@@ -40,8 +40,14 @@ public struct UUID: Sendable, Hashable, Equatable, CustomStringConvertible {
     /// The Max UUID (all 0xFF) — RFC 9562 §5.10.
     public static let maxUUID = UUID(_validBytes: Array(repeating: 0xFF, count: 16))
 
-    /// Stub — replaced in Task 7.
+    /// Canonical lowercase 36-character form (e.g.
+    /// "550e8400-e29b-41d4-a716-446655440000").
     public var description: String {
-        "00000000-0000-0000-0000-000000000000"
+        UUIDFormatter.format(bytes, uppercase: false)
+    }
+
+    /// Canonical uppercase 36-character form.
+    public var uppercaseDescription: String {
+        UUIDFormatter.format(bytes, uppercase: true)
     }
 }
