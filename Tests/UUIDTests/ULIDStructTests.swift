@@ -44,12 +44,13 @@ struct ULIDStructTests {
 
     @Test("unixTimeMillis reads the high 48 bits")
     func unixTimeMillis() throws {
-        // 1700000000000 ms = 0x018B57B6D000
-        let bytes: [UInt8] = [
-            0x01, 0x8B, 0x57, 0xB6, 0xD0, 0x00,  // timestamp 1700000000000
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        ]
+        // Build the byte array programmatically to avoid hand-coded hex errors.
+        let ts: UInt64 = 1_700_000_000_000
+        var bytes = [UInt8](repeating: 0, count: 16)
+        for i in 0..<6 {
+            bytes[i] = UInt8((ts >> (40 - 8 * i)) & 0xFF)
+        }
         let u = try ULID(bytes: bytes)
-        #expect(u.unixTimeMillis == 1_700_000_000_000)
+        #expect(u.unixTimeMillis == ts)
     }
 }
