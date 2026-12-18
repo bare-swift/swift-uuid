@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
 ### Added
 - `ULID` is now `Comparable` (byte order, which matches string order).
 - `ULID.nilULID`, `ULID.maxULID`, `isNil`, `randomBytes`, and `incremented()`.
