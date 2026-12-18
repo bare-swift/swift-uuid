@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // Copyright (c) 2026 The bare-swift Project Authors.
 
-// Foundation is permitted internally per RFC-0001 (no Foundation in public API).
-import Foundation
-
 extension UUID {
     /// Generate a random RFC 9562 v4 UUID, using the given random number
     /// generator. 122 random bits + 4-bit version (4) + 2-bit variant (10).
@@ -57,15 +54,10 @@ extension UUID {
     }
 
     /// Generate an RFC 9562 v7 UUID using the current wall-clock time
-    /// (`Date().timeIntervalSince1970`) and `SystemRandomNumberGenerator`.
+    /// (`clock_gettime(CLOCK_REALTIME)`) and `SystemRandomNumberGenerator`.
     public static func v7() -> UUID {
         var rng = SystemRandomNumberGenerator()
         let nowMillis = UInt64(_currentUnixTimeMillis())
         return v7(unixTimeMillis: nowMillis, using: &rng)
     }
-}
-
-@inline(__always)
-func _currentUnixTimeMillis() -> Int64 {
-    Int64((Date().timeIntervalSince1970 * 1000).rounded(.down))
 }

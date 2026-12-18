@@ -10,6 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - Minimum toolchain raised to Swift 6.4 (`swift-tools-version: 6.4`), per [RFC-0044](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0044-swift-6.4-toolchain-floor.md). CI now builds and tests on Swift 6.4 on macOS and Linux. No source or API changes.
 
+## [0.2.0] - 2026-12-18
+
+### Added
+- `ULID` is now `Comparable` (byte order, which matches string order).
+- `ULID.nilULID`, `ULID.maxULID`, `isNil`, `randomBytes`, and `incremented()`.
+- `ULID.MonotonicGenerator`: strictly increasing ULIDs within one millisecond and across clock steps backwards, translated from `ulid::Generator`.
+- `ULIDError.monotonicOverflow`. Exhaustive switches over `ULIDError` need a new case, so the next release is 0.2.0.
+- Upstream ulid-rs 1.1.4 vectors from `base32.rs`, `lib.rs`, `generator.rs` and `uuid.rs` in `ULIDUpstreamTests.swift`.
+
+### Changed
+- The module no longer imports Foundation. Wall-clock time for `UUID.v7()` and `ULID.generate()` now comes from `clock_gettime(CLOCK_REALTIME)`.
+
 ## [0.1.0] - 2026-05-05
 
 ### Added
