@@ -39,6 +39,10 @@ print(id.description)
 - ``ULID``
 - ``ULID/generate()``
 - ``ULID/generate(unixTimeMillis:using:)``
+- ``ULID/MonotonicGenerator``
+- ``ULID/incremented()``
+- ``ULID/nilULID``
+- ``ULID/maxULID``
 
 ### Errors
 

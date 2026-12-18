@@ -49,6 +49,11 @@ let deterministic = UUID.v7(unixTimeMillis: 1_700_000_000_000, using: &rng)
 // ULID (separate type)
 import UUID  // ULID lives in the same module
 let u = ULID.generate()
+
+// Strictly increasing ULIDs, even within one millisecond
+var gen = ULID.MonotonicGenerator()
+let a = try gen.next()
+let b = try gen.next()   // a < b
 print(u.description)                                // 26-char Crockford Base32
 ```
 
