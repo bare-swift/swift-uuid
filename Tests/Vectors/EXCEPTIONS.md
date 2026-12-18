@@ -22,6 +22,21 @@ The Swift translation:
 Same situation — `ulid-rs/src/base32.rs` has inline tests for the Crockford
 Base32 encoder/decoder. Translated to `ULIDBase32Tests.swift`. The 26-char
 ULID round-trip + length validation translated to `ULIDStructTests.swift`.
+The `lib.rs`, `generator.rs` and `uuid.rs` inline tests (ulid-rs 1.1.4) are
+translated in `ULIDUpstreamTests.swift`, with these differences:
+
+- `test_dynamic`, `test_order`, `test_datetime`, `test_timestamp`,
+  `truncates_at_unix_epoch`, `nil_is_at_unix_epoch`: these test `SystemTime`
+  conversion, which this package doesn't offer (it takes Unix milliseconds).
+  Covered by `ULIDGeneratorTests` with explicit timestamps.
+- `test_source` / generator tests use `rand::rngs::mock::StepRng`; the Swift
+  tests use a fixed-value `RandomNumberGenerator` with the same intent.
+- `can_display_things`, `test_lookup_table`: Rust-only (Display impls, a
+  generated lookup table).
+- Upstream decodes a 26-char string whose first character is above `7` by
+  silently dropping the overflow bits. This package rejects it with
+  `ULIDError.firstCharacterOverflow`, because such a string is not a valid
+  ULID per the spec.
 
 ## Versions explicitly out of scope for v0.1
 
@@ -34,4 +49,4 @@ When upstream releases new versions, re-read inline tests and add Swift
 equivalents for any new cases. Record source commits here when refreshing:
 
 - `uuid`: tracked at upstream commit (record at next refresh)
-- `ulid`: tracked at upstream commit (record at next refresh)
+- `ulid`: ulid-rs 1.1.4 (crates.io), refreshed 2026-12-18
