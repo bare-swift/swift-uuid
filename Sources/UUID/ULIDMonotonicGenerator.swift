@@ -52,9 +52,18 @@ extension ULID {
         /// - Throws: ``ULIDError/monotonicOverflow``, as for
         ///   ``next(unixTimeMillis:using:)``.
         public mutating func next() throws(ULIDError) -> ULID {
-            var rng = SystemRandomNumberGenerator()
-            let now = UInt64(clamping: _currentUnixTimeMillis())
-            return try next(unixTimeMillis: now, using: &rng)
+            // Draw from `ULID.generate()` rather than calling
+            // `generate(unixTimeMillis:using:)` with a local
+            // `SystemRandomNumberGenerator`: that call crashed under Linux
+            // ThreadSanitizer builds (Swift 6.4.4). The result is the same.
+            let fresh = ULID.generate()
+            if fresh.unixTimeMillis > previous.unixTimeMillis {
+                previous = fresh
+                return fresh
+            }
+            guard let next = previous.incremented() else { throw .monotonicOverflow }
+            previous = next
+            return next
         }
     }
 }
